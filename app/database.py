@@ -20,8 +20,7 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
-
 def init_db() -> None:
-    from app import models
-    
-    Base.metadata.create_all(bind=engine)
+    from app.models.user import User 
+
+    Base.metadata.create_all(bind=engine)  

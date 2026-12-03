@@ -6,11 +6,9 @@ from sqlalchemy import select
 from typing import List
 from pydantic import EmailStr
 from urllib.parse import urlencode
-
 from app.database import get_db
 from app.models.user import User, UserRole
 from app.security import hash_password, check_hashed_password, decode_access_token, create_access_token
-from app.routers import templates
 router = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
@@ -36,8 +34,7 @@ def register(
             context={"error": "такий телефон вже зайнятий"},
             status_code=400,
         )
-
-    user = User(phone=phone, full_name=full_name, hashed_password=password)
+    user = User(phone=phone, full_name=full_name, hashed_password=hash_password(password))
     db.add(user)
     db.commit()
     return RedirectResponse("/login", status_code=303)
@@ -59,27 +56,26 @@ async def login_get(
     )
 
 @router.post("/login")
-async def login_user(
+def login_user(
     request: Request,
-    db: Session = Depends(get_db),
-    username: str = Form(..., max_length=50),
+    phone: str = Form(..., max_length=20),
     password: str = Form(..., max_length=50),
-    ):
-    user = db.scalar(select(User).where(User.username == username))
+    db: Session = Depends(get_db),
+):
+    user = db.scalar(select(User).where(User.phone == phone.strip()))
     if not user or not check_hashed_password(password, user.hashed_password):
         return templates.TemplateResponse(
             request=request,
             name="login.html",
-            context={"error": "Wrong username or password"}
+            context={"error": "Неверный телефон или пароль"},
+            status_code=400,
         )
-    
-    token = create_access_token(user.id)
-    params = urlencode({"notification": "Successfully logged in"})
-    response = RedirectResponse(url=f"/orders?{params}", status_code=303)
+
+    response = RedirectResponse("/orders", status_code=303)
     response.set_cookie(
         key="access_token",
-        value=token,
+        value=create_access_token(user.id),
         httponly=True,
-        max_age=60 * 5
+        max_age=60 * 5,
     )
     return response

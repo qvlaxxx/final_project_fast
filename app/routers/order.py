@@ -4,7 +4,7 @@ from fastapi.templating import Jinja2Templates # pip install jinja2
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from typing import List
-
+from schemas.dependencies import master_require, user_require, admin_require, get_current_user
 from app.database import get_db
 from app.models.user import Order, OrderStatus
 
@@ -13,17 +13,22 @@ router = APIRouter(prefix="/orders", tags=["orders"])
 templates = Jinja2Templates(directory="templates")
 
 @router.get("/")
-def all_orders(request: Request, db: Session = Depends(get_db)):
-    orders = db.scalars(
+def all_orders_page(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(master_require),
+):
+    all_orders = db.scalars(
         select(Order).where(Order.status == OrderStatus.PENDING)
     ).all()
     return templates.TemplateResponse(
         request=request,
-        name="all_orders.html",
+        name="order.html",
         context={
             "title": "Order",
-            "orders": orders
-        }
+            "orders": all_orders,
+            "current_user": current_user,
+        },
     )
 
 @router.get("/orders/{order_id}")

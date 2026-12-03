@@ -1,15 +1,20 @@
-from fastapi import FastAPI, Depends, Request, status, Form, File, UploadFile
-from fastapi.responses import RedirectResponse, HTMLResponse
-from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
-from sqlalchemy.orm import Session
 
+from app.database import init_db
 from app.routers import user
 
 app = FastAPI()
+templates = Jinja2Templates(directory="templates")
 
+init_db()
 app.include_router(user.router)
+
+
+@app.get("/")
+def main_page(request: Request):
+    return templates.TemplateResponse(request=request, name="main.html")
+
 
 @app.get("/healty_check")
 def main_healhy_check():
