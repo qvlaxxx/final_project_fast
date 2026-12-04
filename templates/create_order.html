@@ -6,10 +6,14 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="/order/create" method="POST">
-    <input type="text" name="subject" required>
-    <input type="text" name="description" required>
-    <input type="hidden" name=order_id" value="{{order_id}}">
+    <form action="/orders/create" method="POST">
+    <label for="subject">Тема</label><br>
+    <input type="text" name="subject" id="subject" required><br>
+    
+    <label for="description">Опис</label><br>
+    <input type="text" name="description" id="description" required><br>
+    
+    <input type="hidden" name="order_id" value="{{order_id}}">
     <button type="submit">Create</button>
 </form>
 </body>

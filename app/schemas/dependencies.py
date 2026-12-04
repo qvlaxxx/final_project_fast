@@ -1,6 +1,5 @@
 from fastapi import Cookie, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-
 from app.database import get_db
 from app.models.user import User, UserRole
 from app.security import decode_access_token
@@ -23,7 +22,7 @@ def get_current_user(
     return user
 
 def master_require(current_user: User = Depends(get_current_user)):
-    if current_user.role == UserRole.MASTER or current_user.role == UserRole.admin:
+    if current_user.role == UserRole.MASTER:
         return current_user
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,
@@ -31,13 +30,13 @@ def master_require(current_user: User = Depends(get_current_user)):
     )
 
 def user_require(current_user: User = Depends(get_current_user)):
-    if current_user.role == UserRole.CLIENT or current_user.role == UserRole.admin:
+    if current_user.role == UserRole.CLIENT:
         return current_user
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,
         detail="Access forbidden for this page"
     )
-    
+
 def admin_require(current_user: User = Depends(get_current_user)):
     if current_user.role == UserRole.ADMIN:
         return current_user
@@ -45,4 +44,3 @@ def admin_require(current_user: User = Depends(get_current_user)):
         status_code=status.HTTP_403_FORBIDDEN,
         detail="Access forbidden for this page"
     )
-from fastapi.responses import JSONResponse

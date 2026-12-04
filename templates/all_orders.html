@@ -7,17 +7,17 @@
 </head>
 <body>
     <div class="container">
-    <a href="/order/create">Create new order</a>
+    <a href="/orders/create">Create new order</a>
     
-        {% for ticket in tickets %}
+        {% for order in orders %}
         <div class="order">
-            <h3>{{ ticket.subject }} </h3>
-            <p>Status: <span> {{ <order class="role"></order> }}</span> </p>
-            {{ order.full_name }}
+            <h3>{{ order.subject }} </h3>
+            <p>Status: <span> {{ order.status }}</span> </p>
+            {{ order.client_id }}
             
-            <!-- <p>{{ ticket.description }}</p> --> 
-            <!-- {{ ticket.support.username }} -->
-            <a href="/order/{{order.id}}">Detail</a>
+            <!-- <p>{{ order.description }}</p> --> 
+            <!-- {{ order.master_id }} -->
+            <a href="/orders/{{order.id}}">Detail</a>
         </div>
         {% endfor %}
 

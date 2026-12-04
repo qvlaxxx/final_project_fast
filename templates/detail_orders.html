@@ -6,35 +6,34 @@
     <title>Document</title>
 </head>
 <body>
-        {% if ticket %}
+        {% if order %}
     
 
-    <h1>{{ticket.subject}}</h1>
-    <h3>Author: {{ticket.status}}</h3>
-    <p>{{ticket.description}}</p>
+    <h1>{{order.subject}}</h1>
+    <h3>Статус: {{order.status}}</h3>
+    <p>{{order.description}}</p>
 
-    {% if order.role == "finished" %}
-        <h3>Master: {{full_name}}</h3>
-        {% if ticket.resolution %}
-        <p><span>Resolution:</span> <br>{{ticket.resolution.solution_text}} </p>
-        <p>Created at: {{ticket.resolution.created_at}}</p>
+    {% if order.status == "finish" %}
+        <h3>Master: {{order.master_id}}</h3>
+        {% if can_see_conclusion %}
+        <p><span>Resolution:</span> <br>{{order.conclusion}} </p>
         {% endif %}
-    {% elif order.role == "working" %}
-        <h3>Master: {{full_name}}</h3>
-        <form action="/order/{{order.id}}/close" method="POST">
-            <textarea name="solution_text" required></textarea>
+    {% elif order.status == "working" and current_user.role == "master" %}
+        <h3>Master: {{order.master_id}}</h3>
+        <form action="/orders/{{order.id}}/close" method="POST">
+            <textarea name="conclusion" required></textarea>
             <button type="submit">Finish resolution</button>
         </form>
-    {% elif ticket.status == "open" %}
-        <form action="/tickets/{{ticket.id}}/assign" method="POST">
+    {% elif order.status == "open" and current_user.role == "master" %}
+        <form action="/orders/{{order.id}}/assign" method="POST">
             <button type="submit">Take to work</button>
         </form>
-    {% else %}
-        <p>Status error</p>
+    {% elif current_user.role == "client" %}
+        <p>Очікуйте, поки майстер візьме замовлення в роботу.</p>
     {% endif %}
 
     {% else %}
-        <h1>Error 404: ticket not found</h1>
+        <h1>Error 404: order not found</h1>
     {% endif %}
 
 </body>

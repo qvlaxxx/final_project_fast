@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h1>Користувачі</h1>
+    <table border="1" cellpadding="6">
+        <tr><th>ID</th><th>Телефон</th><th>Ім'я</th><th>Роль</th><th>Дія</th></tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.phone }}</td>
+            <td>{{ u.full_name }}</td>
+            <td>{{ u.role }}</td>
+            <td>
+                <form action="/admin/set-role/{{ u.id }}" method="POST" style="display:inline">
+                    <select name="role">
+                        <option value="client" {% if u.role == 'client' %}selected{% endif %}>client</option>
+                        <option value="master" {% if u.role == 'master' %}selected{% endif %}>master</option>
+                        <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>admin</option>
+                    </select>
+                    <button type="submit">Змінити</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="/orders/">← До замовлень</a></p>
+</body>
+</html>
