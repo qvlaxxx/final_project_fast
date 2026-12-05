@@ -6,6 +6,10 @@ from sqlalchemy import select
 from typing import List
 from pydantic import EmailStr
 from urllib.parse import urlencode
+import secrets
+from datetime import datetime, timedelta, timezone
+from app.models.telegram_token import TelegramLinkToken
+from app.schemas.dependencies import get_current_user
 from app.database import get_db
 from app.models.user import User, UserRole
 from app.security import hash_password, check_hashed_password, decode_access_token, create_access_token
@@ -79,3 +83,27 @@ def login_user(
         max_age=60 * 5,
     )
     return response
+
+@router.get("/profile")
+def profile_page(
+    request: Request, 
+    db: Session = Depends(get_db), 
+    current_user: User = Depends(get_current_user)
+):
+    # Генерируем случайный токен
+    token_str = secrets.token_urlsafe(16)
+    
+    # Сохраняем в базу (живет 15 минут)
+    link_token = TelegramLinkToken(
+        token=token_str,
+        user_id=current_user.id,
+        expires_at=datetime.now(timezone.utc) + timedelta(minutes=15)
+    )
+    db.add(link_token)
+    db.commit()
+    
+    return templates.TemplateResponse(
+        request=request, 
+        name="profile.html", 
+        context={"current_user": current_user, "token": token_str}
+    )

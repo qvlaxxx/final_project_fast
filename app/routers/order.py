@@ -3,7 +3,8 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from sqlalchemy import select
-
+from fastapi import APIRouter, Depends, HTTPException, Request, Form, BackgroundTasks
+from app.tg_service.telegram_notify import nofity_ticket_status_changes # <--- Добавляем это
 from app.schemas.dependencies import master_require, user_require, get_current_user
 from app.database import get_db
 from app.models.user import User, UserRole
@@ -81,6 +82,18 @@ def assign_order(
     order.master_id = current_user.id
     order.status = OrdersRole.WORKING
     db.commit()
+
+    client = db.get(User, order.client_id)
+    if client and client.telegram_id:
+        background_tasks.add_task(
+            nofity_ticket_status_changes,
+            client.telegram_id,
+            order.id,
+            order.subject,
+            OrdersRole.OPEN,
+            OrdersRole.WORKING
+        )
+
     return RedirectResponse(f"/orders/{order_id}", status_code=303)
 
 @router.post("/{order_id}/close")
@@ -101,6 +114,16 @@ def close_order(
     order.conclusion = conclusion
     order.status = OrdersRole.FINISH
     db.commit()
+    client = db.get(User, order.client_id)
+    if client and client.telegram_id:
+        background_tasks.add_task(
+            nofity_ticket_status_changes,
+            client.telegram_id,
+            order.id,
+            order.subject,
+            OrdersRole.WORKING,
+            OrdersRole.FINISH
+        )
     return RedirectResponse(f"/orders/{order_id}", status_code=303)
 
 @router.get("/{order_id}")

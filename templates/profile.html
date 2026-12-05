@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Мій профіль</h1>
+        <p>Привіт, {{ current_user.full_name }}!</p>
+        
+        <h3>Прив'язка Telegram</h3>
+        <p>Щоб отримувати сповіщення, перейдіть за посиланням:</p>
+        <!-- Тут буде посилання на бота з токеном -->
+        <a href="https://t.me/@zxc1231231231231231_bot?start={{ token }}" target="_blank" class="btn">Прив'язати Telegram</a>
+    </div>
+</body>
+</html>

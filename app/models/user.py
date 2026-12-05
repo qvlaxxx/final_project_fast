@@ -16,7 +16,7 @@ class User(Base):
     email: Mapped[str | None] = mapped_column(String(20), nullable=True)
     phone: Mapped[str] = mapped_column(String(20), nullable=False)
     id: Mapped[int] = mapped_column(primary_key=True)
-    telegram_id:Mapped[int | None] = mapped_column(nullable=True)
+    telegram_tokens = relationship("TelegramLinkToken", back_populates="user")
     full_name: Mapped[str] = mapped_column(String(100), nullable=False)
     hashed_password: Mapped[str] = mapped_column(String(500), nullable=False)
     role: Mapped[str] = mapped_column(nullable=False,default=UserRole.CLIENT)
