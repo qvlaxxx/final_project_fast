@@ -18,16 +18,24 @@ templates = Jinja2Templates(directory="templates")
 def all_orders_page(
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(master_require),
+    current_user: User = Depends(get_current_user),
 ):
-    all_orders = db.scalars(
-        select(Order).where(Order.status == OrdersRole.OPEN)
-    ).all()
+    if current_user.role == UserRole.MASTER:
+        all_orders = db.scalars(
+            select(Order).where(Order.status == OrdersRole.OPEN)
+        ).all()
+    elif current_user.role == UserRole.CLIENT:
+        all_orders = db.scalars(
+            select(Order).where(Order.client_id == current_user.id)
+        ).all()
+    else:
+        all_orders = db.scalars(select(Order)).all()
+
     return templates.TemplateResponse(
         request=request,
         name="all_orders.html",
         context={
-            "title": "Order",
+            "title": "Orders",
             "orders": all_orders,
             "current_user": current_user,
         },

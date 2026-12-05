@@ -6,8 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <div class="container">
-    <a href="/orders/create">Create new order</a>
+    <div class="container"
     
         {% for order in orders %}
         <div class="order">
@@ -20,7 +19,13 @@
             <a href="/orders/{{order.id}}">Detail</a>
         </div>
         {% endfor %}
-
+    <ul>
+        <li><a href="/register">Register</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/orders/">All orders</a></li>
+        <li><a href="/orders/create">Create orders</a></li>
+        <li><a href="/admin/users">Admin Panel</a></li>
+    </ul>
     
 </div>
 </body>
