@@ -37,9 +37,8 @@ h1, h2, h3 {
     font-weight: 800;
 }
 
-/* Контейнер для внутренних страниц (логин, регистрация, заказы) */
 .container {
-    max-width: 850px;
+    max-width: 900px;
     margin: 40px auto;
     background: var(--color-white);
     padding: 40px;
@@ -115,7 +114,7 @@ h1, h2, h3 {
 }
 
 /* =========================================
-   ГЛАВНАЯ СТРАНИЦА (Баннер и карточки)
+   ГЛАВНАЯ СТРАНИЦА
    ========================================= */
 .main-content {
     max-width: 1000px;
@@ -130,7 +129,7 @@ h1, h2, h3 {
 
 .promo-banner {
     width: 100%;
-    max-width: 900px; /* Уменьшенный размер картинки */
+    max-width: 900px;
     height: auto;
     border-radius: 12px;
     box-shadow: var(--shadow-lg);
@@ -173,7 +172,7 @@ h1, h2, h3 {
 }
 
 /* =========================================
-   ФОРМЫ И ПОЛЯ ВВОДА
+   ФОРМЫ И КНОПКИ
    ========================================= */
 form {
     display: flex;
@@ -208,23 +207,12 @@ select {
     transition: all 0.3s;
 }
 
-input:focus, 
-textarea:focus, 
-select:focus {
+input:focus, textarea:focus, select:focus {
     outline: none;
     border-color: var(--color-medium);
     box-shadow: 0 0 0 4px rgba(180, 132, 108, 0.15);
-    background-color: #ffffff;
 }
 
-textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-/* =========================================
-   КНОПКИ (Темно-бордовые #441D1D)
-   ========================================= */
 button {
     padding: 14px 24px;
     background-color: var(--color-btn);
@@ -248,120 +236,300 @@ button:hover {
     box-shadow: 0 6px 15px rgba(68, 29, 29, 0.4);
 }
 
-button:active {
-    transform: translateY(0);
+.btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: var(--color-dark);
+    border: 2px solid var(--color-medium);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-medium);
+    color: white;
 }
 
 /* =========================================
-   КАРТОЧКИ ЗАКАЗОВ (Страница /orders)
+   СТРАНИЦА ВСЕХ ЗАКАЗОВ
    ========================================= */
-.order {
-    background: var(--color-white);
-    padding: 20px 25px;
-    margin-bottom: 20px;
-    border-radius: 10px;
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-pale);
+    padding-bottom: 15px;
+}
+
+.orders-header h1 {
+    margin: 0;
+    border: none;
+}
+
+.btn-create {
+    background-color: var(--color-btn);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+    box-shadow: var(--shadow-btn);
+}
+
+.btn-create:hover {
+    background-color: var(--color-btn-hover);
+    transform: translateY(-2px);
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.order-card {
+    background: #fffaf5;
     border: 1px solid var(--color-pale);
     border-left: 6px solid var(--color-medium);
+    border-radius: 10px;
+    padding: 20px;
     box-shadow: var(--shadow-sm);
-    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.3s;
 }
 
-.order:hover {
-    transform: translateX(5px);
+.order-card:hover {
+    transform: translateY(-5px);
     box-shadow: var(--shadow-md);
-    border-left-color: var(--color-dark);
+    border-left-color: var(--color-btn);
 }
 
-.order h3 {
-    margin-top: 0;
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
     margin-bottom: 10px;
-    font-size: 1.4rem;
 }
 
-.order span {
-    display: inline-block;
-    padding: 4px 12px;
+.order-top h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--color-dark);
+    word-wrap: break-word;
+}
+
+.order-desc {
+    font-size: 0.9rem;
+    color: #6b5b54;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.order-bottom {
+    text-align: right;
+}
+
+.btn-detail {
+    color: var(--color-btn);
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.btn-detail:hover {
+    text-decoration: underline;
+}
+
+/* Плашки статусов */
+.status-badge {
+    padding: 4px 10px;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
-    background-color: var(--color-pale);
+    white-space: nowrap;
+}
+
+.status-open { background-color: #e6f7ff; color: #0066cc; border: 1px solid #b3e0ff; }
+.status-working { background-color: #fff4e6; color: #cc5200; border: 1px solid #ffd9b3; }
+.status-finish { background-color: #e6ffed; color: #008a2e; border: 1px solid #b3ffc6; }
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    background: #fffaf5;
+    border-radius: 10px;
+    border: 1px dashed var(--color-medium);
     color: var(--color-dark);
-    border: 1px solid var(--color-light);
 }
 
 /* =========================================
-   ТАБЛИЦЫ (Админ-панель)
+   ДЕТАЛИ ЗАКАЗА
    ========================================= */
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-top: 25px;
+.order-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-pale);
+    padding-bottom: 15px;
+}
+
+.order-detail-header h1 {
+    margin: 0;
+    border: none;
+    font-size: 1.8rem;
+}
+
+.order-detail-body p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--color-dark);
+}
+
+.conclusion-box {
+    background-color: #e6ffed;
+    border-left: 6px solid #008a2e;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.conclusion-box h3 { margin-top: 0; color: #008a2e; }
+.conclusion-box p { font-size: 1.1rem; margin: 0; }
+
+.action-form {
+    background-color: #fffaf5;
+    padding: 25px;
     border-radius: 10px;
-    overflow: hidden;
+    border: 1px solid var(--color-pale);
+    text-align: center;
+}
+
+.action-form h3 { margin-top: 0; color: var(--color-dark); }
+
+.action-form button {
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto 0 auto;
+    display: block;
+}
+
+/* =========================================
+   АДМИН-ПАНЕЛЬ (Таблица)
+   ========================================= */
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 10px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--color-pale);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    background: white;
 }
 
 th {
     background-color: var(--color-dark);
-    color: var(--color-white);
+    color: white;
     padding: 15px;
     text-align: left;
-    font-weight: 800;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 td {
-    padding: 15px;
+    padding: 12px 15px;
     border-bottom: 1px solid var(--color-pale);
-    color: var(--color-dark);
-    background-color: var(--color-white);
-    transition: background-color 0.2s;
+    vertical-align: middle;
 }
 
-tr:last-child td {
-    border-bottom: none;
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: #fdf6f0; }
+
+/* Плашки для ролей в админке */
+.role-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.role-admin { background-color: #ffe6e6; color: #cc0000; border: 1px solid #ffb3b3; }
+.role-master { background-color: #fff4e6; color: #cc5200; border: 1px solid #ffd9b3; }
+.role-client { background-color: #e6f7ff; color: #0066cc; border: 1px solid #b3e0ff; }
+
+/* Форма изменения роли в таблице */
+.role-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: transparent;
+    padding: 0;
+    border: none;
+    margin: 0;
+    flex-direction: row;
 }
 
-tr:hover td {
-    background-color: #fdf6f0;
+.role-form select {
+    padding: 8px 10px;
+    width: auto;
+    min-width: 120px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+}
+
+.role-form button {
+    padding: 8px 15px;
+    margin: 0;
+    font-size: 0.85rem;
+    text-transform: none;
 }
 
 /* =========================================
-   НАВИГАЦИЯ ВНИЗУ СТРАНИЦ (Ссылки-кнопки)
+   НАВИГАЦИЯ И ССЫЛКИ
    ========================================= */
-ul {
-    list-style: none;
-    padding: 0;
+.nav-links {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 40px;
+    padding-top: 20px;
     border-top: 2px dashed var(--color-pale);
-    padding-top: 25px;
+    justify-content: center;
+    list-style: none;
+    margin-top: 20px;
 }
 
-ul li a {
+.nav-links li a {
     display: inline-block;
-    padding: 12px 20px;
-    background-color: var(--color-btn);
+    padding: 10px 18px;
+    background-color: var(--color-pale);
+    color: var(--color-dark);
     border-radius: 8px;
-    color: var(--color-white);
-    font-weight: 700;
-    font-size: 0.95rem;
     text-decoration: none;
-    transition: all 0.3s;
-    box-shadow: var(--shadow-sm);
+    font-weight: 700;
+    transition: 0.3s;
 }
 
-ul li a:hover {
-    background-color: var(--color-btn-hover);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-btn);
+.nav-links li a:hover {
+    background-color: var(--color-medium);
+    color: white;
+    transform: translateY(-2px);
 }
 
-/* Обычные текстовые ссылки (внутри форм) */
 p a {
     color: var(--color-medium);
     text-decoration: none;
@@ -374,7 +542,7 @@ p a:hover {
     text-decoration: underline;
 }
 
-/* Текст ошибок и уведомлений */
+/* Уведомления */
 p[style*="color: red"] {
     background-color: #ffe6e6;
     padding: 10px;

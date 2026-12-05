@@ -1,33 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/static/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Всі замовлення</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-    <div class="container"
-    
-        {% for order in orders %}
-        <div class="order">
-            <h3>{{ order.subject }} </h3>
-            <p>Status: <span> {{ order.status }}</span> </p>
-            {{ order.client_id }}
-            
-            <!-- <p>{{ order.description }}</p> --> 
-            <!-- {{ order.master_id }} -->
-            <a href="/orders/{{order.id}}">Detail</a>
+<body class="main-page">
+    <div class="container">
+        <div class="orders-header">
+            <h1>Всі замовлення</h1>
+            {% if current_user.role == "client" %}
+                <a href="/orders/create" class="btn-create">+ Створити замовлення</a>
+            {% endif %}
         </div>
-        {% endfor %}
-    <ul>
-        <li><a href="/register">Register</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/orders/">All orders</a></li>
-        <li><a href="/orders/create">Create orders</a></li>
-        <li><a href="/admin/users">Admin Panel</a></li>
-    </ul>
-    
-</div>
+
+        <div class="orders-grid">
+            {% for order in orders %}
+                <div class="order-card">
+                    <div class="order-top">
+                        <h3>{{ order.subject }}</h3>
+                        <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+                    </div>
+                    <p class="order-desc">{{ order.description[:80] }}...</p>
+                    <div class="order-bottom">
+                        <a href="/orders/{{ order.id }}" class="btn-detail">Детальніше →</a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>Замовлень поки немає.</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="/" style="color: var(--color-dark); font-weight: bold; text-decoration: underline;">← На головну</a>
+        </div>
+    </div>
 </body>
 </html>

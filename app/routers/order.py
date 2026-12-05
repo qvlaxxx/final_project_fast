@@ -84,7 +84,7 @@ def assign_order(
     db.commit()
 
     client = db.get(User, order.client_id)
-    if client and client.telegram_id:
+    if client and client.telegram_tokens:
         background_tasks.add_task(
             nofity_ticket_status_changes,
             client.telegram_id,
@@ -115,7 +115,7 @@ def close_order(
     order.status = OrdersRole.FINISH
     db.commit()
     client = db.get(User, order.client_id)
-    if client and client.telegram_id:
+    if client and client.telegram_tokens:
         background_tasks.add_task(
             nofity_ticket_status_changes,
             client.telegram_id,

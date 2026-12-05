@@ -1,48 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/static/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Деталі замовлення</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-        {% if order %}
-    
+<body class="main-page">
+    <div class="container">
+        <!-- Шапка заказа -->
+        <div class="order-detail-header">
+            <h1>{{ order.subject }}</h1>
+            <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+        </div>
 
-    <h1>{{order.subject}}</h1>
-    <h3>Статус: {{order.status}}</h3>
-    <p>{{order.description}}</p>
+        <!-- Основная информация -->
+        <div class="order-detail-body">
+            <p><strong>Опис:</strong> {{ order.description }}</p>
+            <p><strong>ID Клієнта:</strong> {{ order.client_id }}</p>
+            {% if order.master_id %}
+                <p><strong>ID Майстра:</strong> {{ order.master_id }}</p>
+            {% endif %}
+        </div>
 
-    {% if order.status == "finish" %}
-        <h3>Master: {{order.master_id}}</h3>
-        {% if can_see_conclusion %}
-        <p><span>Resolution:</span> <br>{{order.conclusion}} </p>
+        <hr style="border: 1px solid var(--color-pale); margin: 20px 0;">
+
+        <!-- Логика отображения в зависимости от роли и статуса -->
+        {% if order.status == "finish" %}
+            {% if can_see_conclusion %}
+                <div class="conclusion-box">
+                    <h3>Висновок майстра:</h3>
+                    <p>{{ order.conclusion }}</p>
+                </div>
+            {% else %}
+                <p style="color: gray; font-style: italic; text-align: center;">
+                    Заключення доступне лише автору замовлення.
+                </p>
+            {% endif %}
+
+        {% elif order.status == "working" and current_user.role == "master" and order.master_id == current_user.id %}
+            <form action="/orders/{{ order.id }}/close" method="POST" class="action-form">
+                <h3>Завершити роботу</h3>
+                <label for="conclusion">Введіть висновок про роботу:</label>
+                <textarea name="conclusion" id="conclusion" required rows="4" placeholder="Що було зроблено..."></textarea>
+                <button type="submit">Завершити замовлення</button>
+            </form>
+
+        {% elif order.status == "open" and current_user.role == "master" %}
+            <form action="/orders/{{ order.id }}/assign" method="POST" class="action-form">
+                <h3>Замовлення відкрите</h3>
+                <button type="submit">Взяти в роботу</button>
+            </form>
+
+        {% elif current_user.role == "client" %}
+            <p style="text-align: center; color: var(--color-medium); font-weight: bold; font-size: 1.1rem;">
+                Очікуйте, поки майстер візьме замовлення в роботу.
+            </p>
         {% endif %}
-    {% elif order.status == "working" and current_user.role == "master" %}
-        <h3>Master: {{order.master_id}}</h3>
-        <form action="/orders/{{order.id}}/close" method="POST">
-            <textarea name="conclusion" required></textarea>
-            <button type="submit">Finish resolution</button>
-        </form>
-    {% elif order.status == "open" and current_user.role == "master" %}
-        <form action="/orders/{{order.id}}/assign" method="POST">
-            <button type="submit">Take to work</button>
-        </form>
-    {% elif current_user.role == "client" %}
-        <p>Очікуйте, поки майстер візьме замовлення в роботу.</p>
-    {% endif %}
 
-    {% else %}
-        <h1>Error 404: order not found</h1>
-    {% endif %}
-        
-        <li><a href="/register">Register</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/orders/">All orders</a></li>
-        <li><a href="/orders/create">Create orders</a></li>
-        <li><a href="/admin/users">Admin Panel</a></li>
-    
-
+        <!-- Кнопка назад -->
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="/orders/" class="btn-secondary">← Назад до списку</a>
+        </div>
+    </div>
 </body>
 </html>
