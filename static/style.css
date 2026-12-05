@@ -1,0 +1,390 @@
+/* static/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    /* Твоя палитра */
+    --color-dark: #7d5a50;
+    --color-medium: #b4846c;
+    --color-light: #e5b299;
+    --color-pale: #fcdec0;
+    --color-white: #ffffff;
+    
+    /* Цвета кнопок */
+    --color-btn: #441D1D;
+    --color-btn-hover: #2b1010;
+    
+    /* Тени */
+    --shadow-sm: 0 2px 4px rgba(125, 90, 80, 0.1);
+    --shadow-md: 0 4px 12px rgba(125, 90, 80, 0.15);
+    --shadow-lg: 0 8px 24px rgba(125, 90, 80, 0.2);
+    --shadow-btn: 0 4px 10px rgba(68, 29, 29, 0.3);
+}
+
+/* =========================================
+   БАЗОВЫЕ СТИЛИ
+   ========================================= */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--color-pale);
+    color: var(--color-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--color-dark);
+    font-weight: 800;
+}
+
+/* Контейнер для внутренних страниц (логин, регистрация, заказы) */
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    border-top: 6px solid var(--color-medium);
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 20px;
+    width: 40px;
+    height: 6px;
+    background: var(--color-dark);
+    border-radius: 0 0 5px 5px;
+}
+
+/* =========================================
+   ШАПКА И НАВИГАЦИЯ (Главная страница)
+   ========================================= */
+.site-header {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: var(--shadow-md);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.auth-links a {
+    color: var(--color-white);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+.auth-links a:hover {
+    background-color: var(--color-medium);
+}
+
+.site-nav {
+    background-color: var(--color-medium);
+    display: flex;
+    padding: 0 50px;
+    gap: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.site-nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 15px 20px;
+    transition: background 0.3s;
+}
+
+.site-nav a:hover {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+}
+
+/* =========================================
+   ГЛАВНАЯ СТРАНИЦА (Баннер и карточки)
+   ========================================= */
+.main-content {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.banner-container {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.promo-banner {
+    width: 100%;
+    max-width: 900px; /* Уменьшенный размер картинки */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid var(--color-white);
+    display: block;
+    margin: 0 auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.feature-card {
+    background: var(--color-white);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 5px solid var(--color-medium);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-bottom-color: var(--color-btn);
+}
+
+.feature-card h3 {
+    color: var(--color-btn);
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.feature-card p {
+    color: var(--color-dark);
+    font-weight: 600;
+}
+
+/* =========================================
+   ФОРМЫ И ПОЛЯ ВВОДА
+   ========================================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fffaf5;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--color-pale);
+}
+
+label {
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: -8px;
+    font-size: 0.95rem;
+}
+
+input[type="text"], 
+input[type="password"], 
+textarea, 
+select {
+    padding: 14px;
+    border: 2px solid var(--color-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.3s;
+}
+
+input:focus, 
+textarea:focus, 
+select:focus {
+    outline: none;
+    border-color: var(--color-medium);
+    box-shadow: 0 0 0 4px rgba(180, 132, 108, 0.15);
+    background-color: #ffffff;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* =========================================
+   КНОПКИ (Темно-бордовые #441D1D)
+   ========================================= */
+button {
+    padding: 14px 24px;
+    background-color: var(--color-btn);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-btn);
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background-color: var(--color-btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(68, 29, 29, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   КАРТОЧКИ ЗАКАЗОВ (Страница /orders)
+   ========================================= */
+.order {
+    background: var(--color-white);
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--color-pale);
+    border-left: 6px solid var(--color-medium);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.order:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-md);
+    border-left-color: var(--color-dark);
+}
+
+.order h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.order span {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    background-color: var(--color-pale);
+    color: var(--color-dark);
+    border: 1px solid var(--color-light);
+}
+
+/* =========================================
+   ТАБЛИЦЫ (Админ-панель)
+   ========================================= */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-pale);
+}
+
+th {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 15px;
+    text-align: left;
+    font-weight: 800;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--color-pale);
+    color: var(--color-dark);
+    background-color: var(--color-white);
+    transition: background-color 0.2s;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #fdf6f0;
+}
+
+/* =========================================
+   НАВИГАЦИЯ ВНИЗУ СТРАНИЦ (Ссылки-кнопки)
+   ========================================= */
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    border-top: 2px dashed var(--color-pale);
+    padding-top: 25px;
+}
+
+ul li a {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--color-btn);
+    border-radius: 8px;
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+}
+
+ul li a:hover {
+    background-color: var(--color-btn-hover);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-btn);
+}
+
+/* Обычные текстовые ссылки (внутри форм) */
+p a {
+    color: var(--color-medium);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+p a:hover {
+    color: var(--color-dark);
+    text-decoration: underline;
+}
+
+/* Текст ошибок и уведомлений */
+p[style*="color: red"] {
+    background-color: #ffe6e6;
+    padding: 10px;
+    border-radius: 6px;
+    border-left: 4px solid red;
+}
+
+p[style*="color: green"] {
+    background-color: #e6ffe6;
+    padding: 10px;
+    border-radius: 6px;
+    border-left: 4px solid green;
+}

@@ -1,13 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Main</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна - Сервіс Майстрів</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-    <ul>
-        <li><a href="/register">Register</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/orders/">All orders</a></li>
-        <li><a href="/orders/create">Create orders</a></li>
-        <li><a href="/admin/users">Admin Panel</a></li>
-    </ul>
+<body class="main-page">
+
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="logo">ServiceDesk</div>
+        <div class="auth-links">
+            <a href="/login">Вхід</a>
+            <a href="/register">Реєстрація</a>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="site-nav">
+        <a href="/orders/">Всі замовлення</a>
+        <a href="/orders/create">Створити замовлення</a>
+    </nav>
+
+    <!-- Главный контент с твоей картинкой -->
+    <main class="main-content">
+        <div class="banner-container">
+            <!-- Твоя картинка -->
+            <img src="/static/banner.jpg" alt="ServiceDesk Plus" class="promo-banner">
+        </div>
+
+        <!-- Блок с преимуществами -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📱 Онлайн-заявки</h3>
+                <p>Створюйте замовлення в пару кліків.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚀 Швидка обробка</h3>
+                <p>Майстри відгукуються миттєво.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Надійний захист</h3>
+                <p>Ваші дані під надійним контролем.</p>
+            </div>
+        </div>
+    </main>
+
 </body>
+</html>
